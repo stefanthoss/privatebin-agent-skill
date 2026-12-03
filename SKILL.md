@@ -5,7 +5,7 @@ license: MIT
 compatibility: Node.js >= 18, no npm packages, network access to the instance named by the user. Handles PrivateBin v2 documents (1.3 or newer); ZeroBin and pre-1.3 are refused.
 metadata:
   author: Stefan Thoss
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # PrivateBin

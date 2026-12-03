@@ -3,7 +3,7 @@
  * PrivateBin client, dependency-free Node.js >= 18. Implements the v2 document
  * format (since 1.3): deflate, then AES-256-GCM under a PBKDF2-HMAC-SHA256
  * (key | password) key; the key travels in the URL fragment. Interoperability is
- * verified by tests/upstream-compat.mjs. See references/privatebin-protocol.md.
+ * verified by tests/upstream-compatibility.mjs. See references/privatebin-protocol.md.
  */
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';

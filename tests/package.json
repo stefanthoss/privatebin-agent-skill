@@ -1,13 +1,13 @@
 {
   "name": "privatebin-skill-tests",
   "private": true,
-  "version": "1.0.0",
-  "description": "Development-only test harness: checks the skill against the official PrivateBin browser client.",
+  "version": "1.0.1",
+  "description": "Development-only harness: checks the skill against the official PrivateBin browser client. The skill itself needs only Node >= 18.",
   "engines": {
-    "node": ">=20"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "test": "node upstream-compat.mjs"
+    "test": "node upstream-compatibility.mjs"
   },
   "devDependencies": {
     "jsdom": "^31.0.1"

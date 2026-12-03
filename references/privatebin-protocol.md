@@ -3,7 +3,7 @@
 What `scripts/privatebin.mjs` implements. Verified against the client code of
 PrivateBin 1.7.9 and 2.1.1 (`js/privatebin.js`, `lib/FormatV2.php`,
 `lib/Controller.php`), the ciphertexts in `assets/vectors.json` from the upstream
-test suite, and `tests/upstream-compat.mjs` in CI.
+test suite, and `tests/upstream-compatibility.mjs` in CI.
 
 ## Envelope
 

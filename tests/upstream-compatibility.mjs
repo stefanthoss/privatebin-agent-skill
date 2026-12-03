@@ -9,7 +9,7 @@
  * cached per ref under tests/.cache/ (gitignored); nothing is uploaded.
  *
  *   npm --prefix tests ci             # once, installs jsdom
- *   node tests/upstream-compat.mjs    # or: PB_UPSTREAM_REF=1.7.9 node ...
+ *   node tests/upstream-compatibility.mjs    # or: PB_UPSTREAM_REF=1.7.9 node ...
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';

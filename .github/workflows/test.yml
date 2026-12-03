@@ -27,7 +27,7 @@ jobs:
       - name: Verify the crypto against upstream ciphertexts
         run: node scripts/selftest.mjs
 
-  upstream-compat:
+  upstream-compatibility:
     name: compatibility with upstream (${{ matrix.ref }})
     runs-on: ubuntu-latest
     continue-on-error: ${{ matrix.ref == 'master' }}
@@ -45,6 +45,6 @@ jobs:
       - name: Install the test harness dependency
         run: npm ci --prefix tests --no-audit --no-fund
       - name: Round trip documents with the official browser client
-        run: node tests/upstream-compat.mjs
+        run: node tests/upstream-compatibility.mjs
         env:
           PB_UPSTREAM_REF: ${{ matrix.ref }}

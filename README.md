@@ -59,13 +59,16 @@ refusal that asks for a pause between posts is waited out with one retry.
 
 ## Development
 
+The skill runs on Node 18+; the harness needs Node 22.22.2+, 24.15+ or 26+ because
+jsdom does.
+
 ```bash
 node scripts/selftest.mjs         # offline check of crypto and CLI entry point
 npm --prefix tests ci             # once, installs jsdom for the harness
-node tests/upstream-compat.mjs    # vs the pinned ref; PB_UPSTREAM_REF=1.7.9 for 1.x
+node tests/upstream-compatibility.mjs  # vs the pinned ref; PB_UPSTREAM_REF=1.7.9 for 1.x
 ```
 
-`tests/upstream-compat.mjs` downloads the real `js/privatebin.js` of a ref, runs
+`tests/upstream-compatibility.mjs` downloads the real `js/privatebin.js` of a ref, runs
 it in a headless DOM and proves both implementations open each other's documents
 for every formatter, with and without password, and reject tampered `adata` and
 wrong passwords identically. It is development-only; the skill itself has no
