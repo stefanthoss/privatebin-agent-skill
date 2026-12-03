@@ -233,6 +233,14 @@ export function explain(reply, {id = null, posting = false, discussion = false} 
   return null;
 }
 
+/** How long an instance asks us to wait before posting again, in seconds. */
+export function waitRequested(message) {
+  const m = /wait\s+(\d+(?:[.,]\d+)?)\s*second/i.exec(String(message ?? ''));
+  return m ? parseFloat(m[1].replace(',', '.')) : null;
+}
+
+const MAX_WAIT = 30;   // beyond that the caller should decide, not us
+
 async function send(target, body, explainWith = null) {
   const h = headers(target);
   let res;
@@ -249,6 +257,14 @@ async function send(target, body, explainWith = null) {
     die(`HTTP ${res.status} from ${target.url.origin}, body was not JSON:\n${text.slice(0, 400)}`);
   }
   if (json.status !== 0) {
+    // a rate-limit refusal means the document was not created, so waiting and
+    // posting once more is safe; anything else is reported as it stands
+    const wait = body !== undefined && !target.retried ? waitRequested(json.message) : null;
+    if (wait !== null && wait <= MAX_WAIT) {
+      console.error(`note: the instance wants ${wait}s between posts - waiting and retrying once`);
+      await new Promise((done) => setTimeout(done, (wait + 0.5) * 1000));
+      return send({ ...target, retried: true }, body, explainWith);
+    }
     die(explainWith && explainWith(json)
       || `the instance reported an error${json.message ? `: ${json.message}` : ` (status ${json.status})`}`);
   }

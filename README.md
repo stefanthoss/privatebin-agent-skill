@@ -54,8 +54,8 @@ node scripts/privatebin.mjs help
 
 `--auth-env VAR` supplies `user:pass` for instances behind HTTP basic auth. The
 instance's own expiry list is read before uploading, so an unsupported value
-fails with the available choices instead of being silently downgraded to the
-instance default.
+fails with the available choices instead of being silently downgraded, and a
+refusal that asks for a pause between posts is waited out with one retry.
 
 ## Development
 
@@ -70,8 +70,8 @@ it in a headless DOM and proves both implementations open each other's documents
 for every formatter, with and without password, and reject tampered `adata` and
 wrong passwords identically. It is development-only; the skill itself has no
 dependencies. [GitHub Actions](.github/workflows/test.yml) runs the self test on
-Node 18/20/22 plus the compatibility matrix on pull requests, weekly and on
-demand.
+Node 18, 22 and 24 plus the compatibility matrix on pull requests, weekly and
+on demand.
 
 `skills-ref validate` needs a checkout named `privatebin`:
 `cp -r . /tmp/privatebin && skills-ref validate /tmp/privatebin`.

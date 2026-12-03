@@ -83,10 +83,10 @@ go-ahead.
 - `no --instance given` → ask the user; do not substitute one.
 - `not offered by this instance` → that expiry is disabled there; agree on
   another value.
-- `the instance reported an error: ...` → relay it. Rate limits ("Please wait N
-  seconds between each post") mean wait and retry once. If it mentions
-  discussion, tell the user and retry without `--discussion` only if they want
-  a plain document.
+- `the instance reported an error: ...` → relay it. For a rate limit the script
+  already waits the requested seconds and retries once; if it still reports
+  one, tell the user rather than posting again. If it mentions discussion, the
+  instance has discussions disabled - offer a plain document.
 - `could not reach ...` or an HTML body → the instance may need `--auth-env`,
   or it is down; report it instead of trying other hosts.
 - `unsupported cipher` / `no ... v2 ciphertext` → the document predates

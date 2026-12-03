@@ -8,7 +8,7 @@
  */
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { decrypt, encrypt, explain } from './privatebin.mjs';
+import { decrypt, encrypt, explain, waitRequested } from './privatebin.mjs';
 
 const here = new URL('.', import.meta.url).pathname;
 const cli = (args, extra = []) =>
@@ -65,6 +65,15 @@ console.log('\ntranslating instance errors:');
     explain({status: 1, message: 'Please wait 10 seconds between each post.'}, {}) === null &&
     explain({status: 1, message: 'You have exceeded the traffic limits of this server.'}, {id: 'x'}) === null &&
     explain({status: 1, message: 'Invalid data.'}, {posting: true}) === null);
+}
+
+console.log('\nreading the instance rate limit:');
+{
+  check('waits the number of seconds the instance asked for',
+    waitRequested('Please wait 10 seconds between each post.') === 10 &&
+    waitRequested('You must wait 2.5 seconds') === 2.5);
+  check('unrelated errors are not treated as a rate limit',
+    waitRequested('Invalid data.') === null && waitRequested(undefined) === null);
 }
 
 /* The CLI must actually run when executed and stay silent when imported - a
