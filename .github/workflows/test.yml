@@ -1,0 +1,50 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    name: offline self test (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Verify the crypto against upstream ciphertexts
+        run: node scripts/selftest.mjs
+
+  upstream-compat:
+    name: compatibility with upstream (${{ matrix.ref }})
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.ref == 'master' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [1.7.9, 2.1.1, master]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - name: Install the test harness dependency
+        run: npm ci --prefix tests --no-audit --no-fund
+      - name: Round trip documents with the official browser client
+        run: node tests/upstream-compat.mjs
+        env:
+          PB_UPSTREAM_REF: ${{ matrix.ref }}

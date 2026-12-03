@@ -1,0 +1,7 @@
+# development harness artefacts
+node_modules/
+tests/.cache/
+npm-debug.log*
+
+.DS_Store
+*.swp
